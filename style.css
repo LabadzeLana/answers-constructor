@@ -1,0 +1,1259 @@
+/* ძირითადი ფერები და ცვლადები */
+:root {
+  --primary: #8B6FCB;
+  --primary-hover: #6F55B0;
+  --primary-soft: #EFE8FC;
+  --bg: #F8F5FD;
+  --surface: #FFFFFF;
+  --border: #E7DFF5;
+  --border-strong: #D5C7EC;
+  --text: #221B35;
+  --text-muted: #655C7A;
+  --warning-bg: #FFF4D6;
+  --warning-border: #F2D28B;
+  --warning-text: #7A5400;
+  --error-bg: #FDE8E8;
+  --error-border: #F5B5B5;
+  --error-text: #A61B1B;
+  --success-bg: #E8F8EE;
+  --success-border: #B3E5C5;
+  --success-text: #1B6637;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(72, 46, 128, 0.06);
+  --shadow-lg: 0 12px 32px rgba(45, 28, 86, 0.14);
+  --font-main: system-ui, "Noto Sans Georgian", "Sylfaen", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* საბაზისო reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-main);
+  font-size: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ეკრანის მკითხველისთვის დამალული ელემენტი */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ზედა ზოლი */
+.top-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 6px rgba(72, 46, 128, 0.04);
+}
+
+.top-bar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-bar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ატვირთვის ზონა */
+.upload-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.upload-zone.is-dragover,
+.empty-upload-card.is-dragover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.upload-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ფაილის მეტამონაცემები და სტატისტიკა */
+.meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+}
+
+.meta-file {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.meta-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* შეტყობინების ბანერები */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.banner-warning {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+}
+
+.banner-error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+}
+
+.banner-success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+/* მონაცემების შემოწმების ჩაკეცვადი ბლოკი (<details>) */
+.validation-panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.validation-panel.has-warnings {
+  border-color: var(--warning-border);
+  background: #FFFBF0;
+}
+
+.validation-panel.is-ok {
+  border-color: var(--success-border);
+  background: #F4FCF7;
+}
+
+.validation-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.validation-summary::-webkit-details-marker {
+  display: none;
+}
+
+.validation-summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.validation-panel[open] > .validation-summary::before {
+  transform: rotate(90deg);
+}
+
+.validation-badge {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.validation-badge.ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.validation-badge.warn {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.validation-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.validation-ok-msg {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+.validation-group {
+  margin-top: 12px;
+}
+
+.validation-group-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.validation-group-note {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.validation-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.validation-list strong {
+  color: var(--text);
+}
+
+/* ღილაკები */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.search-input:focus-visible,
+.answer-editor:focus-visible,
+.modal-textarea:focus-visible,
+.validation-summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+  border-color: var(--primary);
+}
+
+.btn-danger {
+  background: #D63B3B;
+  color: #FFFFFF;
+}
+
+.btn-danger:hover {
+  background: #B82B2B;
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--error-text);
+  border-color: transparent;
+}
+
+.btn-danger-ghost:hover {
+  background: var(--error-bg);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.btn-copy {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+.btn-copy.is-copied {
+  background: #23864B;
+}
+
+.btn-copy.is-copied:hover {
+  background: #1D723F;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link:hover {
+  color: var(--primary-hover);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* მთავარი კონტეინერი */
+.workspace {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+/* ცარიელი ეკრანი ფაილის ატვირთვამდე */
+.empty-upload-state {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.empty-upload-card {
+  max-width: 520px;
+  width: 100%;
+  background: var(--surface);
+  border: 2px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.empty-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.empty-upload-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.empty-upload-card p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.empty-upload-card .privacy-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* ორსვეტიანი განლაგება (45% / 55%) */
+.columns {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.column-heading {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* მარცხენა სვეტი: ცალკე ჩამოშლადი (scroll) დესკტოპზე */
+.column-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+}
+
+/* ნაბიჯის ბარათი */
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.step-placeholder {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* ძებნა */
+.search-box {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 14px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.search-input:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+/* პროდუქტების სია */
+.product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.product-item-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.product-item-btn:hover {
+  border-color: var(--primary);
+  background: #FAF8FE;
+}
+
+.product-item-btn.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.category-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.product-item-btn.is-selected .category-tag {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.list-empty {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ვარიანტების ბარათები */
+.variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.variant-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.variant-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(139, 111, 203, 0.12);
+}
+
+.variant-card.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.variant-card.is-out-of-stock {
+  background: #F4F3F7;
+  color: var(--text-muted);
+  border-color: #DFDCE6;
+}
+
+.variant-card.is-out-of-stock.is-selected {
+  border-color: var(--primary);
+  background: #EFEAF8;
+  color: var(--text);
+}
+
+.variant-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.variant-material {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.variant-size {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.variant-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.variant-price {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.variant-price-sale {
+  color: var(--primary-hover);
+}
+
+.variant-price-old {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.variant-price-missing {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.badge-out {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6B657A;
+  background: #E4E1EC;
+  padding: 2px 7px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+/* კითხვების ღილაკები */
+.question-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.question-btn {
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.question-btn:hover {
+  border-color: var(--primary);
+  background: #FAF8FE;
+}
+
+.question-btn.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.question-edited-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* მარჯვენა სვეტი: sticky პასუხის პანელი */
+.column-right {
+  position: sticky;
+  top: 16px;
+}
+
+.answer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.answer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.answer-card-top .column-heading {
+  margin: 0;
+}
+
+/* გადამრთველი: თქვენობით / შენობით */
+.tone-switch {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tone-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tone-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* არჩეულის შეჯამება */
+.selection-summary {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.selection-summary strong {
+  color: var(--text);
+}
+
+/* ცარიელი პასუხის მინიშნება */
+.answer-empty {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+}
+
+.answer-empty p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+/* პასუხის გაფრთხილებები */
+.answer-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answer-alerts:empty {
+  display: none;
+}
+
+.template-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.badge-edited {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* რედაქტირებადი პასუხის ველი */
+.answer-editor {
+  min-height: 220px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.answer-editor.has-missing {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.answer-editor.has-unknown {
+  border-color: var(--error-border);
+}
+
+/* არარსებული {X} ველის წითელი მონიშვნა */
+.unknown-field {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+/* ცარიელი ველის მონიშვნა */
+.missing-field {
+  background: rgba(242, 210, 139, 0.45);
+  color: var(--warning-text);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+.answer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ყველა პასუხის გადახედვა */
+.all-answers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.all-answers-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.all-answers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.preview-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-item.has-missing {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.preview-item.has-unknown {
+  border-color: var(--error-border);
+}
+
+.preview-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-item-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preview-item-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.55;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* მოდალური ფანჯრები (<dialog>) */
+.modal-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 640px;
+  width: calc(100% - 32px);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.modal-dialog-sm {
+  max-width: 440px;
+}
+
+.modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.modal-dialog::backdrop {
+  background: rgba(34, 27, 53, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.modal-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--bg);
+}
+
+.modal-textarea:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+.available-fields-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.available-fields-label {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.field-chip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  color: var(--primary-hover);
+  font-weight: 500;
+}
+
+.field-chip:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.confirm-text {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.modal-footer-end {
+  justify-content: flex-end;
+}
+
+.modal-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* მობილური და ვიწრო ეკრანი (900px-ზე ნაკლები) */
+@media (max-width: 899px) {
+  .top-bar-inner {
+    padding: 12px 16px;
+  }
+
+  .workspace {
+    padding: 16px 16px 96px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .column-left {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .column-right {
+    position: static;
+  }
+
+  .answer-editor {
+    max-height: none;
+  }
+
+  .all-answers-list {
+    max-height: none;
+  }
+
+  .answer-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+
+  /* ვიწრო ეკრანზე „დააკოპირე“ ღილაკი ფიქსირებულია ქვედა ნაწილში */
+  .btn-copy {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    width: auto;
+    z-index: 40;
+    box-shadow: 0 6px 20px rgba(72, 46, 128, 0.28);
+  }
+}
